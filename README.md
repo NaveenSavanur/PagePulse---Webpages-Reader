@@ -49,3 +49,6 @@ A Manifest V3 browser extension for **Chrome, Brave, Edge, Opera, Vivaldi**, and
 ---
 
 Developed by :   Naveen Savanur   |   Dec 29, 2026   |   ver v01.03-20261229
+
+<img width="1899" height="1057" alt="PagePulse - Webpages Reader 01" src="https://github.com/user-attachments/assets/88ba0e77-e68d-4e01-b6fc-fdff3ded70e1" />
+
