@@ -1,3 +1,5 @@
+Developed by :   Naveen Savanur   |   Dec 29, 2026   |   ver v01.03-20261229
+
 # PagePulse Web Reader
 
 A Manifest V3 browser extension for **Chrome, Brave, Edge, Opera, Vivaldi**, and other Chromium-based browsers that reads either the full webpage or only the text you select—with sentence-by-sentence highlighting and full freedom to click, select, and drag anywhere on the page while it reads.
@@ -46,9 +48,17 @@ A Manifest V3 browser extension for **Chrome, Brave, Edge, Opera, Vivaldi**, and
 
 - Browser-internal pages (`chrome://`, `brave://`, `edge://`, extension stores) do not allow extensions to run scripts; open any regular `http://` or `https://` webpage to use the reader.
 
----
-
-Developed by :   Naveen Savanur   |   Dec 29, 2026   |   ver v01.03-20261229
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <img width="1899" height="1057" alt="PagePulse - Webpages Reader 01" src="https://github.com/user-attachments/assets/88ba0e77-e68d-4e01-b6fc-fdff3ded70e1" />
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+<img width="1746" height="1051" alt="PagePulse - Webpages Reader 02" src="https://github.com/user-attachments/assets/6d8d3f17-919e-4267-91ea-71c0ca54c3db" />
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+<img width="393" height="552" alt="PagePulse - Webpages Reader 03" src="https://github.com/user-attachments/assets/dd1680fd-65ed-4dd3-adac-70601e494170" />
+
+
 
