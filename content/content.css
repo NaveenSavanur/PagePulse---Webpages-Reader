@@ -1,0 +1,29 @@
+/* CSS Custom Highlight API styling — dynamically themed via --wr-accent-bg */
+::highlight(wr-active-sentence) {
+  background-color: var(--wr-accent-bg, rgba(16, 185, 129, 0.28));
+  color: inherit;
+}
+
+::highlight(wr-captured-scope) {
+  background-color: var(--wr-accent-soft, rgba(16, 185, 129, 0.1));
+}
+
+/* Fallback overlay container for browsers without CSS.highlights */
+#wr-highlight-overlay-root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483644;
+}
+
+.wr-highlight-rect {
+  position: absolute;
+  background-color: var(--wr-accent-bg, rgba(16, 185, 129, 0.24));
+  border-radius: 4px;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px var(--wr-accent-border, rgba(16, 185, 129, 0.35));
+  transition: opacity 0.14s ease;
+}

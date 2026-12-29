@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "PagePulse Web Reader",
+  "version": "1.0.1",
+  "version_name": "v01.03-20261229",
+  "description": "Read full pages or selected text with sentence highlighting, paragraph skipping, play/pause, stop, compact vertical floating bar, and customizable voice settings.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "options_page": "options/options.html",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "PagePulse Web Reader",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-play-pause": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Play or pause reading"
+    },
+    "stop-reading": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Stop reading and clear captured text"
+    },
+    "toggle-player": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Show or hide floating reader bar"
+    }
+  }
+}

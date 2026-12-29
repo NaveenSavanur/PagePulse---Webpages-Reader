@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagePulse Web Reader — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="../icons/icon-48.png" alt="PagePulse" class="logo" />
+          <div>
+            <h1>PagePulse -  Webpages Reader</h1>
+            <p class="subtitle">Free voice library, theme colors, natural speech tuning, and floating bar settings</p>
+          </div>
+        </div>
+        <div class="master-toggle">
+          <span id="enabled-label">Plugin ON</span>
+          <label class="switch">
+            <input type="checkbox" id="opt-enabled" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="main-container">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>Theme</h2>
+            <p class="section-desc">Pick an accent color for the app, floating UI, dropdown popup, and sentence highlighter.</p>
+          </div>
+          <div class="color-pill" id="theme-pill">
+            <span class="color-dot" id="theme-dot"></span>
+            <span id="theme-hex">#10B981</span>
+          </div>
+        </div>
+
+        <div class="swatch-grid" id="swatch-grid" role="radiogroup" aria-label="Theme color shades"></div>
+      </section>
+
+      <section class="card">
+        <h2>Natural Speech &amp; Floating Bar</h2>
+        <div class="grid three-col">
+          <div class="field">
+            <label for="opt-rate">Reading Speed <strong id="opt-rate-val">1x</strong></label>
+            <input type="range" id="opt-rate" min="0.5" max="2.0" step="0.05" value="1.0" />
+          </div>
+
+          <div class="field">
+            <label for="opt-pitch">Voice Pitch <strong id="opt-pitch-val">1.00</strong></label>
+            <input type="range" id="opt-pitch" min="0.85" max="1.2" step="0.05" value="1.0" />
+          </div>
+
+          <div class="field">
+            <label for="opt-pause">Pause Between Sentences <strong id="opt-pause-val">220ms</strong></label>
+            <input type="range" id="opt-pause" min="0" max="800" step="20" value="220" />
+          </div>
+
+          <div class="field">
+            <label for="opt-scale">Floating Bar Size <strong id="opt-scale-val">100%</strong></label>
+            <input type="range" id="opt-scale" min="70" max="160" step="5" value="100" />
+          </div>
+
+          <div class="field">
+            <label for="opt-opacity">Floating Bar Idle Opacity <strong id="opt-opacity-val">20%</strong></label>
+            <input type="range" id="opt-opacity" min="10" max="100" step="5" value="20" />
+          </div>
+
+          <div class="field">
+            <label for="opt-delay">Auto-Fade Delay <strong id="opt-delay-val">3s</strong></label>
+            <input type="range" id="opt-delay" min="1" max="10" step="1" value="3" />
+          </div>
+        </div>
+
+        <div class="toggle-row-group">
+          <div class="inline-check">
+            <label class="switch sm">
+              <input type="checkbox" id="opt-smart" checked />
+              <span class="slider"></span>
+            </label>
+            <label for="opt-smart" class="inline-check-label">Smart natural phrasing (cleans /, –, :, bullets)</label>
+          </div>
+          <div class="inline-check">
+            <label class="switch sm">
+              <input type="checkbox" id="opt-show-bar" checked />
+              <span class="slider"></span>
+            </label>
+            <label for="opt-show-bar" class="inline-check-label">Show vertical floating bar on webpages</label>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn" id="btn-reset-pos">Reset Floating Bar Position</button>
+          <span class="saved-toast" id="saved-toast">Saved</span>
+        </div>
+      </section>
+
+      <section class="card" id="shortcuts-card">
+        <div class="section-head">
+          <div>
+            <h2>Keyboard Shortcuts</h2>
+            <p class="section-desc">
+              Browser extension shortcuts are managed in your browser&rsquo;s Extensions Shortcuts page (<code>chrome://extensions/shortcuts</code>). If a shortcut shows <strong>Not set</strong>, assign it there to avoid conflicts or after reloading an unpacked extension.
+            </p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btn-refresh-shortcuts">Refresh</button>
+            <button type="button" class="btn primary" id="btn-open-shortcuts">Configure Shortcuts</button>
+          </div>
+        </div>
+
+        <div class="shortcuts-list" id="shortcuts-list">
+          <div class="empty">Loading keyboard shortcuts…</div>
+        </div>
+      </section>
+
+      <section class="card" id="voices-card">
+        <div class="section-head">
+          <div>
+            <h2>Voices</h2>
+            <p class="section-desc">
+              Free <strong>Offline</strong> &amp; <strong>Online Neural</strong> voices. Download voices into <code>voices/</code> to unlock <strong>Set Default</strong> or delete them anytime.
+            </p>
+          </div>
+          <div class="head-actions">
+            <div class="storage-pill" id="storage-info">Storage: calculating…</div>
+          </div>
+        </div>
+
+        <div class="voices-body" id="voices-body">
+          <div class="helper-banner hidden" id="helper-banner">
+            <span id="helper-text"></span>
+            <button type="button" class="btn" id="btn-retry-helper">Refresh</button>
+          </div>
+
+          <div class="voice-toolbar">
+            <div class="toolbar-field">
+              <label for="voice-search">Search</label>
+              <input type="search" id="voice-search" placeholder="Filter by voice name, gender, or accent (e.g. India, UK, US, Neerja, Aria)…" />
+            </div>
+            <div class="toolbar-field">
+              <label for="preview-sample">Preview Text</label>
+              <input type="text" id="preview-sample" value="Hello! This is how PagePulse -  Webpages Reader sounds when reading a paragraph naturally." aria-label="Sample preview text" />
+            </div>
+          </div>
+
+          <div class="voice-groups" id="voice-groups">
+            <div class="empty">Loading voices…</div>
+          </div>
+
+          <div class="expand-footer hidden" id="voices-expand-footer">
+            <button type="button" class="btn collapse-btn" id="btn-toggle-voices" aria-expanded="false">
+              <span id="voices-toggle-label">Expand</span>
+              <svg class="chevron" id="voices-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="include-sites-card">
+        <div class="section-head">
+          <div>
+            <h2>Included Websites (Allowlist) <span class="count-pill" id="sites-count">0 sites</span></h2>
+            <p class="section-desc">
+              The floating reader bar only appears on websites listed here. On all other sites, it stays quiet until you enable <strong>Include this Website</strong> from the popup or add it below.
+            </p>
+          </div>
+          <label class="switch" title="When ON, floating bar only appears on listed sites">
+            <input type="checkbox" id="opt-include-enabled" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="site-add-row">
+          <input type="text" id="include-site-input" placeholder="e.g. wikipedia.org or medium.com" aria-label="Website domain to include" />
+          <button type="button" class="btn primary" id="btn-add-site">Add Site</button>
+        </div>
+
+        <div class="sites-table" id="sites-list">
+          <div class="empty">No websites added yet. Click <strong>Include this Website</strong> from the toolbar popup on any site, or add a domain above.</div>
+        </div>
+
+        <div class="expand-footer hidden" id="sites-expand-footer">
+          <button type="button" class="btn collapse-btn" id="btn-toggle-sites" aria-expanded="false">
+            <span id="sites-toggle-label">Expand</span>
+            <svg class="chevron" id="sites-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="credits">Developed by :   Naveen Savanur   |   Dec 29, 2026   |   ver v01.03-20261229</footer>
+  </div>
+
+  <!-- Live draggable floating bar outside the settings list (matches webpage floating bar) -->
+  <div class="floating-host" id="floating-host" aria-label="Draggable floating bar preview">
+    <div class="preview-pill" id="preview-pill">
+      <div class="p-grip" id="preview-drag-handle" title="Drag to move"><span></span><span></span><span></span></div>
+      <div class="p-btn primary">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+      </div>
+      <div class="p-btn">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2.2"/></svg>
+      </div>
+      <div class="p-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.4" height="14" rx="1"/><path d="M18.6 5.6a.9.9 0 0 0-1.4-.75l-8.9 6.4a.9.9 0 0 0 0 1.5l8.9 6.4a.9.9 0 0 0 1.4-.75z"/></svg>
+      </div>
+      <div class="p-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M11.6 6.4a.8.8 0 0 0-1.3-.62L3.5 11.38a.8.8 0 0 0 0 1.24l6.8 5.6a.8.8 0 0 0 1.3-.62V6.4z"/><path d="M20.6 6.4a.8.8 0 0 0-1.3-.62l-6.8 5.6a.8.8 0 0 0 0 1.24l6.8 5.6a.8.8 0 0 0 1.3-.62V6.4z"/></svg>
+      </div>
+      <div class="p-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.4 6.4a.8.8 0 0 1 1.3-.62l6.8 5.6a.8.8 0 0 1 0 1.24l-6.8 5.6a.8.8 0 0 1-1.3-.62V6.4z"/><path d="M12.4 6.4a.8.8 0 0 1 1.3-.62l6.8 5.6a.8.8 0 0 1 0 1.24l-6.8 5.6a.8.8 0 0 1-1.3-.62V6.4z"/></svg>
+      </div>
+      <div class="p-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="16.6" y="5" width="2.4" height="14" rx="1"/><path d="M5.4 5.6a.9.9 0 0 1 1.4-.75l8.9 6.4a.9.9 0 0 1 0 1.5l-8.9 6.4a.9.9 0 0 1-1.4-.75z"/></svg>
+      </div>
+      <div class="p-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </div>
+      <div class="p-divider"></div>
+      <div class="p-speed" id="preview-speed">1x</div>
+      <div class="p-counter">2/5</div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
